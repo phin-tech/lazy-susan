@@ -28,6 +28,30 @@ Pick either in Settings ▸ General ▸ Theme.
 
 Lazy Susan keeps its own settings and config, so it can run beside Leader Key. To bring your shortcuts over, copy `~/Library/Application Support/Leader Key/config.json` to `~/Library/Application Support/Lazy Susan/config.json`, or choose your existing folder under Settings ▸ Advanced ▸ Config directory. The URL scheme is `lazysusan://` in place of `leaderkey://`.
 
+## OmniWM keys
+
+Lazy Susan includes a command-line tool that adds a set of [OmniWM](https://github.com/OmniNull/OmniWM) keys: the Quake terminal, windows, workspaces, scratchpads, the command palette, focus and moving. It works with Leader Key too.
+
+```sh
+susan="/Applications/Lazy Susan.app/Contents/Helpers/lazysusan"
+
+"$susan" omniwm install                     # Lazy Susan: the keys on m
+"$susan" omniwm install --under o           # ...inside your group on o
+"$susan" omniwm install --for leaderkey     # Leader Key
+open lazysusan://config-reload              # or leaderkey://config-reload
+```
+
+`install` copies the old config to `config.json.backup` and won't take a key that's in use unless you pass `--replace`. Running it again updates its own keys and keeps any you added to the group. It rewrites the file's formatting.
+
+| | Lazy Susan | Leader Key |
+|---|---|---|
+| Windows (`w`) | A live list | OmniWM's window picker |
+| Bring window here (`b`) | A live list | Not included |
+| Go to workspace (`g`) | A live list | Keys `1`–`9` |
+| Rename workspace (`r`) | Prompts in the menu | A macOS dialog |
+
+The commands in the config point at the tool inside Lazy Susan, so Leader Key users need Lazy Susan installed too. If you move the app, run `install` again. `lazysusan help` lists the other commands.
+
 ## Using Lazy Susan
 
 **The \*faster than your launcher\* launcher**

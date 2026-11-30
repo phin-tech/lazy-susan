@@ -3,6 +3,9 @@
 Another app (Cubicle, say) can add a group of its own commands to Lazy Susan, and can fill groups at run time with
 live data such as its workspaces. Nothing here needs Lazy Susan's code: an app writes JSON and opens a URL.
 
+(OmniWM has no way to do this itself, so Lazy Susan ships a tool for it: see "OmniWM keys" in the
+[README](../README.md).)
+
 ## Is Lazy Susan installed?
 
 Its bundle identifier is `tech.phin.LazySusan`:

@@ -48,6 +48,14 @@ targets:
       - package: SymbolPicker
       - package: Kingfisher
       - package: Sparkle
+      # The command-line tool, in Contents/Helpers.
+      - target: lazysusan-cli
+        embed: true
+        codeSign: true
+        link: false
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
     settings:
       base:
         PRODUCT_NAME: Lazy Susan
@@ -88,10 +96,31 @@ targets:
         # must be signed by sparkle_private_key in the secrets store (the key every phin-tech app shares).
         SUFeedURL: https://github.com/phin-tech/lazy-susan/releases/latest/download/appcast.xml
         SUPublicEDKey: 2mirghhdXOaz0RtSlgkR5MOzQxF+QkubzK9tgq8eO8U=
+  lazysusan-cli:
+    type: tool
+    platform: macOS
+    sources: [CLI]
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: lazysusan
+        # Not "lazysusan": that differs from the app's module only in case.
+        PRODUCT_MODULE_NAME: LazySusanCLI
+        PRODUCT_BUNDLE_IDENTIFIER: tech.phin.LazySusan.cli
+        SWIFT_VERSION: "5.0"
+        ENABLE_HARDENED_RUNTIME: YES
+        # It goes into archives inside the app, not beside it.
+        SKIP_INSTALL: YES
   LazySusanTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [LazySusanTests]
+    sources:
+      - path: LazySusanTests
+      # The tool's code, tested inside the app's test host. main.swift can't be compiled in twice.
+      - path: CLI
+        excludes: [main.swift]
     configFiles:
       Debug: Signing.xcconfig
       Release: Signing.xcconfig
