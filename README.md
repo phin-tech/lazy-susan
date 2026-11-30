@@ -6,7 +6,7 @@ Lazy Susan is a fork of [Leader Key](https://github.com/mikker/LeaderKey) by [Mi
 
 What Lazy Susan adds:
 
-- **Which Key theme**: a Spacemacs-style panel along the bottom of the screen that lists every key at the current level in columns, with groups marked `+Name` and the keys pressed so far in a status line.
+- **Which Key theme**: a Spacemacs-style panel along the bottom of the screen that lists every key at the current level in columns, with groups marked `+Name` and the keys pressed so far in a status line. Set Settings ▸ General ▸ Theme ▸ Position to *Middle* to have it in the middle of the screen instead.
 - **Radial theme**: a pie menu in the middle of the screen. At most 8 keys per ring, two rings, then a list. A trail shows the groups you've entered. It follows Settings ▸ Advanced ▸ Cheatsheet: *Always* opens the wheel straight away, *After …* keeps it a small dot until you hesitate for that long (so once you know your keys you never see it), and *Never* keeps it a dot. `?` opens it at any time.
 
 Pick either in Settings ▸ General ▸ Theme.

@@ -68,6 +68,9 @@ final class UserConfigTests: XCTestCase {
 
   func testCreatesDefaultConfigDirIfNotExists() throws {
     let defaultDir = UserConfig.defaultDirectory()
+    try XCTSkipUnless(
+      defaultDir.hasPrefix(FileManager.default.temporaryDirectory.path),
+      "would delete the user's real config")
     // Remove both directory and config file
     try? FileManager.default.removeItem(atPath: defaultDir)
     try? FileManager.default.removeItem(

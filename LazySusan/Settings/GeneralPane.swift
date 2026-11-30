@@ -9,6 +9,7 @@ struct GeneralPane: View {
   @EnvironmentObject private var config: UserConfig
   @Default(.configDir) var configDir
   @Default(.theme) var theme
+  @Default(.whichKeyPosition) var whichKeyPosition
 
   var body: some View {
     Settings.Container(contentWidth: contentWidth) {
@@ -95,6 +96,14 @@ struct GeneralPane: View {
             Text(Theme.name(value)).tag(value)
           }
         }.frame(maxWidth: 170).labelsHidden()
+
+        if theme == .whichKey {
+          Picker("Position", selection: $whichKeyPosition) {
+            ForEach(WhichKeyPosition.allCases, id: \.self) { value in
+              Text(value.name).tag(value)
+            }
+          }.frame(maxWidth: 170)
+        }
       }
 
       Settings.Section(title: "App") {

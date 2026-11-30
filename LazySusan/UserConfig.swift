@@ -179,8 +179,12 @@ class UserConfig: ObservableObject {
   // MARK: - Directory Management
 
   static func defaultDirectory() -> String {
-    let appSupportDir = FileManager.default.urls(
-      for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    // Tests delete and recreate this folder: keep them away from the user's own.
+    let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    let appSupportDir =
+      isTesting
+      ? FileManager.default.temporaryDirectory.appendingPathComponent("LazySusanTests-default")
+      : FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
     let path = (appSupportDir.path as NSString).appendingPathComponent(
       "Lazy Susan")
     do {

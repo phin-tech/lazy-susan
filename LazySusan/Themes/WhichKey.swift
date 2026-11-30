@@ -3,11 +3,14 @@ import Combine
 import Defaults
 import SwiftUI
 
-/// Spacemacs / which-key style: a full-width panel docked to the bottom of the
-/// screen listing every binding at the current level in columns.
+/// Spacemacs / which-key style: a panel listing every binding at the current
+/// level in columns, either full width along the bottom of the screen or, with
+/// the Middle position, narrower and centred.
 enum WhichKey {
   static let margin = 8.0
   static let columnWidth = 220.0
+  /// The middle panel's widest: four columns.
+  static let middleMaxWidth = 4 * columnWidth + 3 * 16 + 32
   static let iconSize = NSSize(width: 16, height: 16)
 
   final class Layout: ObservableObject {
@@ -29,11 +32,11 @@ enum WhichKey {
       contentView = NSHostingView(rootView: view)
 
       // Content height changes as the user navigates groups; keep the panel
-      // pinned to the bottom edge of the screen whenever that happens.
+      // in place (on the bottom edge, or centred) whenever that happens.
       resizeObserver = NotificationCenter.default.addObserver(
         forName: NSWindow.didResizeNotification, object: self, queue: .main
       ) { [weak self] _ in
-        self?.pinToBottom()
+        self?.place()
       }
     }
 
@@ -41,12 +44,20 @@ enum WhichKey {
       if let resizeObserver { NotificationCenter.default.removeObserver(resizeObserver) }
     }
 
-    private func pinToBottom() {
+    private var position: WhichKeyPosition = .bottom
+
+    private func place() {
       guard let screen = targetScreen else { return }
       let visible = screen.visibleFrame
-      let origin = NSPoint(
-        x: visible.minX + WhichKey.margin,
-        y: visible.minY + WhichKey.margin)
+      let origin: NSPoint
+      switch position {
+      case .bottom:
+        origin = NSPoint(x: visible.minX + WhichKey.margin, y: visible.minY + WhichKey.margin)
+      case .middle:
+        origin = NSPoint(
+          x: (visible.midX - frame.width / 2).rounded(),
+          y: (visible.midY - frame.height / 2).rounded())
+      }
       if frame.origin != origin {
         setFrameOrigin(origin)
       }
@@ -54,8 +65,10 @@ enum WhichKey {
 
     override func show(on screen: NSScreen, after: (() -> Void)?) {
       self.targetScreen = screen
-      layout.width = screen.visibleFrame.width - WhichKey.margin * 2
-      pinToBottom()
+      position = Defaults[.whichKeyPosition]
+      let fullWidth = screen.visibleFrame.width - WhichKey.margin * 2
+      layout.width = position == .middle ? min(fullWidth, WhichKey.middleMaxWidth) : fullWidth
+      place()
 
       makeKeyAndOrderFront(nil)
 

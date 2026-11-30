@@ -17,6 +17,8 @@ extension Defaults.Keys {
     "modifierKeyConfiguration", default: .controlGroupOptionSticky, suite: defaultsSuite)
   static let theme = Key<Theme>(
     "theme", default: .mysteryBox, suite: defaultsSuite)
+  static let whichKeyPosition = Key<WhichKeyPosition>(
+    "whichKeyPosition", default: .bottom, suite: defaultsSuite)
 
   static let autoOpenCheatsheet = Key<AutoOpenCheatsheetSetting>(
     "autoOpenCheatsheet",
@@ -39,6 +41,21 @@ extension Defaults.Keys {
   static let groupShortcuts = Key<Set<String>>(
     "groupShortcuts",
     default: Set(), suite: defaultsSuite)
+}
+
+/// Where the Which Key panel sits.
+enum WhichKeyPosition: String, Defaults.Serializable, CaseIterable {
+  /// Full width along the bottom, like Spacemacs.
+  case bottom
+  /// A narrower panel in the middle of the screen.
+  case middle
+
+  var name: String {
+    switch self {
+    case .bottom: return "Bottom"
+    case .middle: return "Middle"
+    }
+  }
 }
 
 enum AutoOpenCheatsheetSetting: String, Defaults.Serializable {
