@@ -1,7 +1,13 @@
 import Foundation
 
 let usage = """
-  usage: lazysusan omniwm <command>
+  usage: lazysusan agent
+         lazysusan omniwm <command>
+
+  agent
+      Print a Skill that tells an AI agent what Lazy Susan does and how to change it.
+
+  omniwm commands:
 
     install [--for lazysusan|leaderkey] [--key m] [--under keys] [--config file] [--replace]
         Add the OmniWM keys to a launcher's config. --under o puts them inside the group on "o".
@@ -87,6 +93,10 @@ func printJSON(_ value: Any) throws {
 func runCLI(_ arguments: [String]) throws {
   if arguments.isEmpty || ["-h", "--help", "help"].contains(arguments[0]) {
     print(usage)
+    return
+  }
+  if arguments == ["agent"] {
+    print(AgentSkill.markdown)
     return
   }
   guard arguments.count > 1, arguments[0] == "omniwm" else { throw CLIError(usage) }

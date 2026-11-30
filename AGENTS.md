@@ -26,7 +26,7 @@ Lazy Susan is a macOS application that provides customizable keyboard shortcuts.
 **Key Components:**
 
 - `AppDelegate`: Application lifecycle, global shortcuts registration, update management
-- `CLI/`: the `lazysusan` command-line tool, built into `Contents/Helpers`. Its code, except `main.swift`, is also compiled into the tests. Groups it writes for Leader Key must not use `source` or `{input}`
+- `CLI/`: the `lazysusan` command-line tool, built into `Contents/Helpers`. Its code, except `main.swift`, is also compiled into the tests. Groups it writes for Leader Key must not use `source` or `{input}`. Keep `lazysusan agent` (`CLI/AgentSkill.swift`) in step with the config format, URL scheme and tool
 - `Controller`: Central event handling, manages key sequences and window display
 - `UserConfig`: JSON configuration management with validation
 - `UserState`: Tracks navigation through key sequences

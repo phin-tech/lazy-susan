@@ -28,6 +28,17 @@ Pick either in Settings ▸ General ▸ Theme.
 
 Lazy Susan keeps its own settings and config, so it can run beside Leader Key. To bring your shortcuts over, copy `~/Library/Application Support/Leader Key/config.json` to `~/Library/Application Support/Lazy Susan/config.json`, or choose your existing folder under Settings ▸ Advanced ▸ Config directory. The URL scheme is `lazysusan://` in place of `leaderkey://`.
 
+## For AI agents
+
+`lazysusan agent` prints a Skill that tells an agent what Lazy Susan does and how to change your keys safely. To give it to Claude Code:
+
+```sh
+mkdir -p ~/.claude/skills/lazy-susan
+"/Applications/Lazy Susan.app/Contents/Helpers/lazysusan" agent > ~/.claude/skills/lazy-susan/SKILL.md
+```
+
+Run it again after an update. Or just tell your agent to run `lazysusan agent`, with that full path.
+
 ## OmniWM keys
 
 Lazy Susan includes a command-line tool that adds a set of [OmniWM](https://github.com/OmniNull/OmniWM) keys: the Quake terminal, windows, workspaces, scratchpads, the command palette, focus and moving. It works with Leader Key too.
