@@ -6,6 +6,7 @@ import SwiftUI
 
 struct GeneralPane: View {
   private let contentWidth = 720.0
+  var checkForUpdates: () -> Void = {}
   @EnvironmentObject private var config: UserConfig
   @Default(.configDir) var configDir
   @Default(.theme) var theme
@@ -108,6 +109,8 @@ struct GeneralPane: View {
 
       Settings.Section(title: "App") {
         LaunchAtLogin.Toggle()
+
+        Button("Check for Updates…", action: checkForUpdates)
       }
     }
   }

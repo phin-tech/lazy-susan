@@ -31,7 +31,10 @@ class AppDelegate: NSObject, NSApplicationDelegate,
       Settings.Pane(
         identifier: .general, title: "General",
         toolbarIcon: NSImage(named: NSImage.preferencesGeneralName)!,
-        contentView: { GeneralPane().environmentObject(self.config) }
+        contentView: {
+          GeneralPane(checkForUpdates: { self.updaterController.checkForUpdates(nil) })
+            .environmentObject(self.config)
+        }
       ),
       Settings.Pane(
         identifier: .advanced, title: "Advanced",
