@@ -7,6 +7,16 @@ final class AgentSkillTests: XCTestCase {
     XCTAssertTrue(AgentSkill.markdown.hasPrefix("---\nname: lazy-susan\ndescription: "))
   }
 
+  /// The copy in the repo, for reading or installing without the app.
+  func testRepositoryCopyIsCurrent() throws {
+    let copy = URL(fileURLWithPath: #filePath)
+      .deletingLastPathComponent().deletingLastPathComponent()
+      .appendingPathComponent("skills/lazy-susan/SKILL.md")
+    XCTAssertEqual(
+      try String(contentsOf: copy, encoding: .utf8), AgentSkill.markdown + "\n",
+      "Regenerate it: lazysusan agent > skills/lazy-susan/SKILL.md")
+  }
+
   /// The example an agent will copy has to load.
   func testExampleConfigLoadsWithoutErrors() throws {
     let example = try XCTUnwrap(

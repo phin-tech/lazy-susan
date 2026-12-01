@@ -37,6 +37,8 @@ mkdir -p ~/.claude/skills/lazy-susan
 "/Applications/Lazy Susan.app/Contents/Helpers/lazysusan" agent > ~/.claude/skills/lazy-susan/SKILL.md
 ```
 
+The same Skill is in the repo at [skills/lazy-susan/SKILL.md](skills/lazy-susan/SKILL.md).
+
 Run it again after an update. Or just tell your agent to run `lazysusan agent`, with that full path.
 
 ## OmniWM keys
